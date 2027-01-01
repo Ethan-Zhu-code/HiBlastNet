@@ -1,0 +1,11 @@
+# Dataset evaluation, comparisons, training and paper reproduction.
+-r requirements.txt
+torchvision>=0.20.1
+matplotlib>=3.8.0
+scipy>=1.10.0
+PyYAML>=6.0
+
+# Optional CUDA acceleration for two comparison models only (see docs/training.md).
+# HiBlastNet and all PyTorch reference paths work without these extensions.
+# natten==0.17.3             # C2BPNet-Small and SegMAN-S
+# selective_scan_cuda_oflex  # SegMAN-S only, built separately from source

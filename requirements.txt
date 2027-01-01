@@ -1,0 +1,7 @@
+# Single-leaf and reference-board inference. Install PyTorch for your device first.
+# HiBlastNet needs no NATTEN, oflex or Transformers package.
+# Optional CUDA acceleration for comparison models is described in requirements-research.txt.
+torch>=2.5.1
+numpy>=1.26.0
+Pillow>=10.0.0
+opencv-contrib-python-headless>=4.8

@@ -1,0 +1,20 @@
+{
+  "manifest_sha256": "a0e70a42ed02163ddd4a0c081a2815f60e8a1f0b4b52567cb4709bc44373ce86",
+  "split_summary_sha256": "cfb9d1630a1a8632271311a9750eaa5c082d4aac3899cd4b49920f1a1a397b87",
+  "content_sha256": "c70711049bae4aa354271072b15ce8838ea8475ad4ee8234161c54e470b8dd85",
+  "schema_version": "riceblast.full_leaf_dataset.v1",
+  "splits": {
+    "train": {
+      "sample_count": 503,
+      "source_count": 198
+    },
+    "val": {
+      "sample_count": 104,
+      "source_count": 43
+    },
+    "test": {
+      "sample_count": 100,
+      "source_count": 42
+    }
+  }
+}

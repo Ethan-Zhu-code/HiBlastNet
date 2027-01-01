@@ -1,0 +1,19 @@
+{
+  "native_tiled": {
+    "lesion_dice": 0.8093024993879072,
+    "susceptible_dice": 0.8912445135488674,
+    "resistant_dice": 0.7273604852269472,
+    "fraction_mae_pp": 0.29899746068853583
+  },
+  "whole_leaf_letterbox": {
+    "lesion_dice": 0.43222233066276416,
+    "susceptible_dice": 0.7451881934728437,
+    "resistant_dice": 0.11925646785268466,
+    "fraction_mae_pp": 1.2043103211797745
+  },
+  "native_minus_global": {
+    "delta": 0.37708016872514305,
+    "ci95_low": 0.3553476948692197,
+    "ci95_high": 0.3931601043541445
+  }
+}

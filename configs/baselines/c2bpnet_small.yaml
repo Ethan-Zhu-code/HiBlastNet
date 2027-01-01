@@ -1,0 +1,86 @@
+paths:
+  output_dir: ../../outputs/training/c2bpnet_small
+  dataset_root: ../../data/blastleaf
+model:
+  name: c2bpnet_small
+  num_classes: 4
+  input_size: 1024
+  input_height: 1024
+  input_width: 640
+  drop_path_rate: 0.1
+data:
+  batch_size: 4
+  num_workers: 8
+  enable_augmentation: true
+  augmentation_profile: native_sparse_combined_v1
+  epoch_crops: 2000
+  metadata_cache_dir: ../../outputs/training/_metadata/c2bpnet_small
+  component_connectivity: 8
+  hard_negative_min_leaf_fraction: 0.05
+  centered_component_region_fraction: 0.5
+sampling:
+  susceptible_centered: 0.25
+  resistant_centered: 0.25
+  positive_context: 0.2
+  hard_negative: 0.2
+  uniform: 0.1
+  resistant_small_component_alpha: 0.0
+  resistant_small_component_tau: 128.0
+validation:
+  interval: 5
+  selection_metric: lesion_mean_dice
+inference_tiling:
+  tile_height: 1024
+  tile_width: 640
+  stride_y: 768
+  stride_x: 480
+  hann_min_weight: 0.001
+  batch_size: 4
+evaluation:
+  component_connectivity: 8
+  component_iou_threshold: 0.1
+  component_area_bins:
+  - 32
+  - 128
+  - 512
+  boundary_tolerance_px: 2
+  seam_band_px: 16
+training:
+  epochs: 140
+  lr: 0.0001
+  seed: 100
+  save_every: 0
+  ema_alpha: 0.25
+  patience: 0
+  resume: null
+  no_ema: false
+  warmup_epochs: 3.0
+  warmup_bias_lr: 0.1
+  warmup_momentum: 0.8
+loss:
+  name: ce_dice
+  ce_weight: 1.0
+  dice_weight: 1.0
+  ignore_index: -1
+optimization:
+  optimizer: adam
+  weight_decay: 0.0
+  scheduler: cosine
+  min_lr: 1.0e-06
+runtime:
+  amp: auto
+  compile: 'off'
+  cudnn_deterministic: false
+  cudnn_benchmark: true
+  pin_memory: false
+  persistent_workers: false
+  non_blocking: false
+visualization:
+  class_names:
+  - background
+  - healthy
+  - susceptible
+  - resistant
+  plot_samples: true
+  sample_plot_count: 8
+  sample_plot_interval: 10
